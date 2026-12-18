@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Reading Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="brand" href="#top">The Reading Room</a>
+    <nav>
+      <a href="#photo">Photo</a>
+      <a href="#video">Video</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>A quiet place to read, think and borrow.</h1>
+        <p>Step inside with a photo of the main hall and a short film through the stacks.</p>
+      </div>
+      <div class="shelf" id="heroShelf" aria-hidden="true"></div>
+    </section>
+
+    <section id="photo" class="block">
+      <div class="text">
+        <h2>The main hall</h2>
+        <p>Tall shelves, long tables and green lamps. Click the photo to see it full size.</p>
+      </div>
+      <div class="media">
+        <figure class="frame">
+          <img id="libraryPhoto" src="assets/library.jpg" alt="Interior of the library with tall shelves and reading tables">
+          <div class="missing" hidden>
+            <div class="shelf" aria-hidden="true"></div>
+            <p class="title">Your photo goes here</p>
+            <p>Save it as <code>assets/library.jpg</code>, or choose one below.</p>
+          </div>
+          <figcaption class="card">
+            <span>Main reading hall</span>
+            <button type="button" id="openPhoto">View larger</button>
+          </figcaption>
+        </figure>
+        <label class="pick">
+          <input type="file" id="photoInput" accept="image/*">
+          Choose a photo
+        </label>
+      </div>
+    </section>
+
+    <section id="video" class="block flip">
+      <div class="text">
+        <h2>A walk through the stacks</h2>
+        <p>A short film of the library, from the entrance to the last reading desk.</p>
+      </div>
+      <div class="media">
+        <figure class="frame">
+          <video id="libraryVideo" controls preload="metadata" poster="assets/library-poster.jpg">
+            <source src="assets/library.mp4" type="video/mp4">
+            Your browser can't play this video.
+          </video>
+          <div class="missing" hidden>
+            <div class="shelf" aria-hidden="true"></div>
+            <p class="title">Your video goes here</p>
+            <p>Save it as <code>assets/library.mp4</code>, or choose one below.</p>
+          </div>
+          <figcaption class="card">
+            <span>Library tour</span>
+            <button type="button" id="toggleVideo">Play</button>
+          </figcaption>
+        </figure>
+        <label class="pick">
+          <input type="file" id="videoInput" accept="video/*">
+          Choose a video
+        </label>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="brand">The Reading Room</p>
+    <p>Open daily. Silence is kept on the upper floor.</p>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Enlarged library photo">
+    <img id="lightboxImg" alt="">
+    <button type="button" id="closeLightbox">Close</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
